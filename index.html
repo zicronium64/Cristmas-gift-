@@ -1,0 +1,523 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>You did open the link</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Cinzel:wght@400;500;600&display=swap');
+
+:root {
+  --night: #080d18;
+  --blue: #18263b;
+  --gold: #d6bd87;
+  --paper: #e8ddc5;
+  --muted: #9da9b7;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--night);
+  color: var(--paper);
+  font-family: 'Cormorant Garamond', serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+#sky {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.star {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: #e9d9b2;
+  border-radius: 50%;
+  animation: twinkle 3s infinite alternate;
+}
+
+.snow {
+  position: absolute;
+  top: -15px;
+  color: #fff;
+  opacity: .65;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  to { transform: translateY(110vh) translateX(35px); }
+}
+
+@keyframes twinkle {
+  from { opacity: .2; }
+  to { opacity: .9; }
+}
+
+main {
+  position: relative;
+  z-index: 1;
+  width: min(720px, 90%);
+  margin: auto;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 65px 0;
+}
+
+.screen {
+  display: none;
+  text-align: center;
+  animation: appear 1.2s ease;
+}
+
+.screen.active { display: block; }
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.eyebrow {
+  font-family: Cinzel, serif;
+  color: var(--gold);
+  font-size: 10px;
+  letter-spacing: 5px;
+  margin-bottom: 30px;
+}
+
+h1, h2 {
+  font-family: Cinzel, serif;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+h1 {
+  font-size: clamp(30px, 7vw, 55px);
+  color: var(--gold);
+}
+
+h2 {
+  font-size: clamp(23px, 5vw, 34px);
+}
+
+p {
+  font-size: 21px;
+  line-height: 1.8;
+  color: #c7c8c9;
+}
+
+.verse {
+  font-size: 23px;
+  line-height: 1.9;
+  font-style: italic;
+  white-space: pre-line;
+  margin: 35px auto;
+}
+
+button {
+  background: transparent;
+  border: 1px solid #9d8961;
+  color: var(--gold);
+  padding: 13px 25px;
+  font-family: Cinzel, serif;
+  letter-spacing: 2px;
+  font-size: 10px;
+  cursor: pointer;
+  margin: 9px;
+  transition: .3s;
+}
+
+button:hover {
+  background: #d6bd87;
+  color: #101725;
+  box-shadow: 0 0 25px #d6bd8733;
+}
+
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 30px;
+}
+
+.choice {
+  width: min(270px, 100%);
+  line-height: 1.7;
+  font-size: 14px;
+}
+
+.divider {
+  color: var(--gold);
+  letter-spacing: 8px;
+  margin: 35px 0;
+}
+
+.small {
+  font-size: 15px;
+  color: var(--muted);
+  font-style: italic;
+}
+
+#letter {
+  border: 1px solid #8c7959;
+  padding: clamp(20px, 6vw, 45px);
+  background: linear-gradient(145deg, #172032, #0d1422);
+  box-shadow: 0 0 60px #0008;
+  text-align: left;
+}
+
+#letter p {
+  font-size: 22px;
+}
+
+footer {
+  text-align: center;
+  color: #77808d;
+  font-size: 12px;
+  letter-spacing: 3px;
+  margin-top: 55px;
+}
+</style>
+</head>
+
+<body>
+
+<div id="sky"></div>
+
+<main>
+
+<!-- INTRO -->
+
+<section class="screen active" id="intro">
+  <div class="eyebrow">LETS START SHALL WE</div>
+
+  <h1>down the<br>memory lane </h1>
+
+  <div class="divider">✦ ❄ ✦</div>
+
+  <p>
+    you know the mind can go deep.<br>
+    sometimes a little while..... 
+  </p>
+
+  <p class="small">
+    it may trace back to a millenium of what we think 
+    didnt matter.but maybe it did too much .
+  </p>
+
+  <button onclick="go('chapter1')">
+    can we begin then? 
+  </button>
+</section>
+
+<!-- CHAPTER ONE -->
+
+<section class="screen" id="chapter1">
+  <div class="eyebrow">I · THE FIRST AGE</div>
+
+  <h2>Before time maybe there was light shown </h2>
+
+  <div class="verse">
+couldve been anything but the mind..
+wanted a little game.. grave mistake.
+
+or maybe a gift,anyway we both knew..
+almost noyhing then.or knew everything.
+    
+For the somgs made the world.hopeful they
+were made to last,upon stars,
+  </div>
+
+  <p>
+    Tell me, now...
+    what was there to that we aleready knew but didnt at all ?
+  </p>
+
+  <div class="choices">
+    <button class="choice" onclick="reveal('memory1')">
+      the certainty was never so certain except that we'll lose.
+    </button>
+    <button class="choice" onclick="reveal('memory2')">
+      the change was inevidable .afterall we dont stay young forever
+    </button>
+  </div>
+
+  <div id="chapter1-reveal"></div>
+</section>
+
+<!-- CHAPTER TWO -->
+
+<section class="screen" id="chapter2">
+  <div class="eyebrow">II · quite concerning journey</div>
+
+  <h2>Of years and unseen mist</h2>
+
+  <div class="verse">
+The seasons did turn .the one in front did miss.
+The moon forgot a thousand nights.
+
+Yet somewhere,behind instance of passing time,
+a thread remained unbroken.
+
+Not forged by blood,
+nor sealed by the light of the two trees..
+
+But woven by moments
+too small for history to remember.
+and one undeniably stubborn being
+  </div>
+
+  <p>Well then what can outlast the passing years?</p>
+
+  <div class="choices">
+    <button class="choice" onclick="reveal('memory3')">
+      The things left unspoken.
+    </button>
+    <button class="choice" onclick="reveal('memory4')">
+      The things we choose to keep.
+    </button>
+  </div>
+
+  <div id="chapter2-reveal"></div>
+</section>
+
+<!-- CHAPTER THREE -->
+
+<section class="screen" id="chapter3">
+  <div class="eyebrow">III · THE shallow waters</div>
+
+  <h2>Of roads yet unseen</h2>
+
+  <div class="verse">
+Beyond the mountains sometimes there was a valley too deep .
+Beyond the sea, no certain shore.
+
+There are no scrolls that tell
+what tomorrow shall become.
+only the light shining meanacingly     
+
+Yet I have seen a peculiar thing:
+the shore did form,the mointains did end,the sun promised to rise    
+
+A thousand possible roads yet all too happy to be true,
+and one familiar tone as if the taste never left
+in the dreams you manipulated 
+  </div>
+
+  <p>And what is truth,an illusion is it ? if not thr joirney itself</p>
+
+  <div class="choices">
+    <button class="choice" onclick="reveal('future1')">
+      maybe A road walked, one day at a time.
+    </button>
+    <button class="choice" onclick="reveal('future2')">
+      maybe A thought kept burning through the dark.
+    </button>
+  </div>
+
+  <div id="chapter3-reveal"></div>
+</section>
+
+<!-- CHAPTER FOUR -->
+
+<section class="screen" id="chapter4">
+  <div class="eyebrow">IV · THE LAST sunlight</div>
+
+  <h2>When the world grows quiet</h2>
+
+  <div class="verse">
+And should the words spoken become poison 
+and should the winter winds grow cold,
+should the songs once become weary and cold
+
+but then again Should arms become homes,
+and imaginations become ordinary days...
+
+May there still be laughter
+beneath the same familiar sky.
+
+For even the grandest tales
+may be killed by little things .or the same be used 
+to create a future of bliss together.
+
+the sun mqy have set once .maybe hid by a mist
+but it will rise again shining upon us or is intentiomally hidden 
+    till we both learn wtat was never meant to be lost
+  </div>
+
+  <p class="small">
+    There remains one final page.
+  </p>
+
+  <button onclick="go('final')">
+    may proceed if you wish 
+  </button>
+</section>
+
+<!-- FINAL LETTER -->
+
+<section class="screen" id="final">
+  <div class="eyebrow">A LETTER FROM your idiot</div>
+
+  <div id="letter">
+    <h2>To the keeper of this little tale,</h2>
+
+    <p>
+      I could have written a thousand verses
+      about stars and eternity light about you 
+   </p>
+
+    <p>
+      I could have spoken of destiny,
+      of the strange ways in which lives
+      cross beneath an indifferent sky.
+    </p>
+
+    <p>
+      But perhaps the simplest truths.aboit worfs unspoken about 
+      unknown heartaches too afraid to ask .
+      hus sometimes you deserve the quietest words.
+    </p>
+
+    <p>
+      We were once fools who knew very little
+      of the world.we still dont..as a mayter of fact i still dont 
+      And somehow, here we are,
+      carrying years that neither of us
+      could have imagined back then.
+    </p>
+
+    <p>
+      I know not what every coming winter holds.
+      Nor what distant chapters await us.
+    </p>
+
+    <p>
+      But if there is another December,
+      another morning,
+      another ordinary day worth remembering...
+    </p>
+
+    <p>
+      I hope I get to find you there.sohini
+      once again forgive me for everything 
+    </p>
+
+    <div class="divider">✦</div>
+
+    <h2 style="color:var(--gold);text-align:center">
+      Merry Christmas.
+      
+    </h2>
+
+    <p style="text-align:center;font-style:italic">
+      Some stories are not meant to end.
+      They are simply meant to continue.
+      just like my love for you
+    </p>
+
+    <p style="text-align:right;color:var(--gold)">
+      — The one who remembers
+    </p>
+  </div>
+
+  <button onclick="location.reload()">
+    READ AGAIN
+  </button>
+</section>
+
+<footer>FINISH? · NOT EVERY STORY ENDS</footer>
+
+</main>
+
+<script>
+
+// STAR FIELD
+
+const sky = document.getElementById('sky');
+
+for(let i=0;i<90;i++){
+  const star = document.createElement('div');
+  star.className = 'star';
+  star.style.left = Math.random()*100+'%';
+  star.style.top = Math.random()*100+'%';
+  star.style.animationDelay = Math.random()*4+'s';
+  sky.appendChild(star);
+}
+
+// SNOWFALL
+
+for(let i=0;i<35;i++){
+  const snow = document.createElement('div');
+  snow.className = 'snow';
+  snow.textContent = '❄';
+  snow.style.left = Math.random()*100+'%';
+  snow.style.animationDuration = (7+Math.random()*12)+'s';
+  snow.style.animationDelay = -Math.random()*15+'s';
+  snow.style.fontSize = (8+Math.random()*10)+'px';
+  sky.appendChild(snow);
+}
+
+// NAVIGATION
+
+function go(id){
+  document.querySelectorAll('.screen').forEach(s=>{
+    s.classList.remove('active');
+  });
+
+  document.getElementById(id).classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// STORY REVEALS
+
+const passages = {
+  memory1: "Yet strange is the heart, which made us carry on what the world has forgotten. Perhaps some things were never meant to be too certain .",
+  memory2: "yes still we are still getting better for each other.beginnings seldom announce themselves. They arrive quietly,sometimes wearing a face showing mild annoyamce and love .",
+  memory3: "And so the silence held its own language, known only to those who had travelled far enough to understand it.",
+  memory4: "Then let the years bear witness: what is cherished need not be loud to be everlasting for it is nonetheless.",
+  future1: "No prophecy can promise an easy road. Yet a road walked together may become a story worth telling.",
+  future2: "For there is a kind of light that does not conquer the darkness. It simply makes the darkness less lonely.or maybe make the light rise again"
+};
+
+function reveal(key){
+  let target;
+
+  if(key.startsWith('memory')){
+    target = document.getElementById('chapter1-reveal');
+    if(key==='memory3'||key==='memory4'){
+      target = document.getElementById('chapter2-reveal');
+    }
+  } else {
+    target = document.getElementById('chapter3-reveal');
+  }
+
+  target.innerHTML = `
+    <div class="divider">✦</div>
+    <p class="verse">${passages[key]}</p>
+    <button onclick="go('${ 
+      key.startsWith('memory1') || key.startsWith('memory2')
+      ? 'chapter2'
+      : key.startsWith('memory')
+      ? 'chapter3'
+      : 'chapter4'
+    }')">
+      CONTINUE THE JOURNEY
+    </button>
+  `;
+}
+
+</script>
+
+</body>
+</html>
